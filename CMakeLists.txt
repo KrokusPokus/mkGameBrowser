@@ -20,10 +20,8 @@ if(result)
     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 endif()
 
-add_compile_options(
-    -Wall -Wextra
-    $<$<NOT:$<CONFIG:Debug>>:-O2>
-)
+# Optimization level: build type (Release: -O3) or, for package builds, makepkg.conf (build type None)
+add_compile_options(-Wall -Wextra)
 
 # --- 2. QT & STANDARD SETUP ---
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
@@ -54,7 +52,7 @@ qt_add_translations(mkGameBrowser
 
 target_compile_definitions(mkGameBrowser PRIVATE
     MKGAMEBROWSER_VERSION="${PROJECT_VERSION}"
-    $<$<CONFIG:Release>:NDEBUG>
+    $<$<NOT:$<CONFIG:Debug>>:NDEBUG>
 )
 
 target_include_directories(mkGameBrowser PRIVATE
