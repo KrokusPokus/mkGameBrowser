@@ -63,6 +63,7 @@ void CConfig::Load(QSettings& settings)
         { "Neo Geo",            { "mame_libretro",           "SNK - Neo Geo" } },
         { "Sega Master System", { "genesis_plus_gx_libretro", "Sega - Master System - Mark III" } },
         { "Sega Mega Drive",    { "genesis_plus_gx_libretro", "Sega - Mega Drive - Genesis" } },
+        { "Sega Mega-CD",       { "genesis_plus_gx_libretro", "Sega - Mega-CD - Sega CD" } },
         { "Sony PlayStation",   { "mednafen_psx_libretro",   "Sony - PlayStation" } },
         { "Nintendo SNES",      { "bsnes_libretro",          "Nintendo - Super Nintendo Entertainment System" } },
     };
