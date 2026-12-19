@@ -69,11 +69,14 @@ void CConfig::Load(QSettings& settings)
     };
 
     settings.beginGroup(QStringLiteral("Systems"));
-    if (settings.childGroups().isEmpty()) {
-        for (const auto& [sSystem, sys] : aDefaults) {
-            settings.setValue(sSystem + QStringLiteral("/Core"), sys.sCore);
-            settings.setValue(sSystem + QStringLiteral("/RomSubdir"), sys.sRomSubdir);
-        }
+    // Add default systems that are missing, so systems added in newer versions also
+    // reach existing configurations. Entries already present are left untouched.
+    const QStringList aExisting = settings.childGroups();
+    for (const auto& [sSystem, sys] : aDefaults) {
+        if (aExisting.contains(sSystem))
+            continue;
+        settings.setValue(sSystem + QStringLiteral("/Core"), sys.sCore);
+        settings.setValue(sSystem + QStringLiteral("/RomSubdir"), sys.sRomSubdir);
     }
 
     mapSystems.clear();
