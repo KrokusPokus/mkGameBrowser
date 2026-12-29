@@ -98,18 +98,20 @@ void CThumbnailCache::LoadIndex()
 
 void CThumbnailCache::SaveIndex()
 {
-    if (!m_bIndexDirty && m_mapIndexNew.size() == m_mapIndexOld.size())
+    if (!m_bIndexDirty)
         return;
+    QHash<QString, SIndexEntry> mapIndex = m_mapIndexOld;
+    mapIndex.insert(m_mapIndexNew);
 
     QSaveFile f(m_sDir + QLatin1Char('/') + kIndexFile);
     if (!f.open(QIODevice::WriteOnly))
         return;
     QTextStream ts(&f);
-    for (auto it = m_mapIndexNew.cbegin(); it != m_mapIndexNew.cend(); ++it)
+    for (auto it = mapIndex.cbegin(); it != mapIndex.cend(); ++it)
         ts << it.key() << "||" << it->nWidthPx << '|' << it->nCoverSize << '|' << it->sCoverDate << '\n';
     ts.flush();
     if (f.commit()) {
-        m_mapIndexOld = m_mapIndexNew;
+        m_mapIndexOld = mapIndex;
         m_bIndexDirty = false;
     }
 }

@@ -33,7 +33,7 @@ public:
     // Finished thumbnail, or a null pixmap while it is still being generated
     QPixmap Pixmap(const QString& sMarker, bool bGrey);
 
-    // Write the index (only entries used in this session, as in the original)
+    // Write the index if there are new thumbnails. Entries not used in this session are kept, e.g. those of hidden games.
     void SaveIndex();
 
     // Free memory (e.g. before reloading)
