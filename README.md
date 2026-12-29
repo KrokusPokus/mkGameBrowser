@@ -26,6 +26,8 @@ by default, `retroarch-roms/` (ROMs) and `Games/` (PC games).
 New games: create the folder `GameInfo/<Platform>/<Game>/` and reload (F5).
 Folders whose name starts with `_` are ignored. As in the original, a missing `GameInfo.txt` is created, an existing one is normalized (fixed key order), and a missing `Launch*.conf` is created with a placeholder.
 
+`GameInfo.txt` must be encoded in UTF-8 and contain only the keys listed above, each with its value on a single line. Normalizing happens on every load and rewrites the file: additional lines are removed, and characters in other encodings are damaged permanently.
+
 ## Usage
 
 - **Right-click on empty space:** Group (platform, genre, series, developer, title, year, year/month),
@@ -53,13 +55,12 @@ On first start you are asked for the GameInfo folder (or use `mkGameBrowser --ga
 |--------------|----------|
 | `[Paths]`    | GameInfo folder, thumbnail cache, RetroArch program and configuration, core folders, ROM and PC games folders. Empty ROM/PC entries are derived from `<UserD>` (ROMs fall back to `~/.local/share/retroarch-roms`). |
 | `[Systems]`  | Mapping platform → libretro core and ROM subfolder. |
-| `[Programs]` | `TextEditor`: program used to edit `GameInfo.txt` and `*.conf`, as a `.desktop` ID (e.g. `org.kde.kate.desktop`), program name or path. Empty = system default application. |
 
-Links (Google search) always open in the default browser.
+`GameInfo.txt` and `*.conf` open in the default application for their file type, links (Google search) in the default browser.
 
 ## Requirements
 
-- Qt ≥ 6.5 (Core, Gui, Widgets, LinguistTools), CMake ≥ 3.19 and a C++ compiler
+- Qt ≥ 6.8 (Core, Gui, Widgets, LinguistTools), CMake ≥ 3.19 and a C++ compiler
 - [RetroArch](https://www.retroarch.com/) with the libretro cores listed in `[Systems]`, for emulated games
 
 On Arch Linux:

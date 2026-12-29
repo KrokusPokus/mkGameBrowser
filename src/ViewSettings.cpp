@@ -27,6 +27,7 @@ QString SystemSortKey(const QString& sSystem)
         { "Sega Master System", "(1990-12) " },
         { "Sega Mega Drive",    "(1991-10) " },
         { "Nintendo SNES",      "(1993-03) " },
+        { "Sega Mega-CD",       "(1993-04) " },
         { "Neo Geo",            "(1995-03) " },
         { "Sony PlayStation",   "(1998-00) " },
         { "Sega Dreamcast",     "(2000-09) " },

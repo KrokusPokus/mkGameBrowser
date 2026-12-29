@@ -24,7 +24,7 @@ endif()
 add_compile_options(-Wall -Wextra)
 
 # --- 2. QT & STANDARD SETUP ---
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
 qt_standard_project_setup()
 set(CMAKE_AUTORCC ON)
 
