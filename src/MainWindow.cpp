@@ -569,7 +569,7 @@ void CMainWindow::ShowGameMenu(int nGame, const QPoint& ptGlobal)
 
     // ---- Folders
     QMenu* pFolders = menu.addMenu(tr("Folders"));
-    QAction* pFolder = pFolders->addAction(QIcon::fromTheme(QStringLiteral("folder")), QStringLiteral("GameInfo"));
+    QAction* pFolder = pFolders->addAction(QIcon::fromTheme(QStringLiteral("folder-open")), QStringLiteral("GameInfo"));
     connect(pFolder, &QAction::triggered, this, [this, nGame]() { OpenFolder(nGame); });
 
     // ---- Extras / Reviews: files in the subfolders of the same name
